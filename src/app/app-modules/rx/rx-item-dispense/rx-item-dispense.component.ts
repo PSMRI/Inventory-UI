@@ -93,11 +93,10 @@ export class RxItemDispenseComponent implements OnInit, OnChanges, DoCheck {
     const drugMasterCopy = Object.assign([], prescription);
     this.filteredDrugMaster = [];
     drugMasterCopy.itemList.forEach((element: any) => {
-      if (
-        element.isEDL !== null &&
-        element.isEDL !== undefined &&
-        (element.isEDL === true || element.batchList.length > 0)
-      ) {
+      // Dispensable when it is an EDL drug or the store holds a batch of it. Items created
+      // before the EDL flag was in use have isEDL NULL; with stock they must still be
+      // dispensable, otherwise the dispense is saved with no items and stock is not reduced.
+      if (element.isEDL === true || element.batchList?.length > 0) {
         this.filteredDrugMaster.push(element);
       } else {
         this.filteredDrugMasterEdl.push(element);
